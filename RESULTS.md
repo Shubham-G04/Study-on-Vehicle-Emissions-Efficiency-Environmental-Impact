@@ -23,19 +23,19 @@ The research evaluated four main hypotheses across engine sizing, transmission e
 ### 1.2 Statistical Methodology
 Pearson's product-moment correlation coefficient ($r$) was computed using pairwise complete observations:
 
-\[
+$$
 r = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum (x_i - \bar{x})^2 \sum (y_i - \bar{y})^2}}
-\]
+$$
 
 where $x$ represents `engine_capacity` ($\text{cc}$) and $y$ represents `co2` emissions ($\text{g/km}$).
 
 ### 1.3 Empirical Results
 
-| Metric | Value |
+| Metric | Value / Finding |
 | :--- | :--- |
 | **Pearson Correlation Coefficient ($r$)** | **$0.7980096$** ($\approx 0.798$) |
 | **Relationship Strength** | Strong Positive Linear Correlation |
-| **Trend Line Model** | Linear Regression ($y = \beta_0 + \beta_1 x$) via `geom_smooth(method = "lm")` |
+| **Fitted Model** | Linear Regression ($y = \beta_0 + \beta_1 x$) via `geom_smooth(method = "lm")` |
 
 > [!IMPORTANT]
 > **Key Finding:** A correlation coefficient of $r = 0.798$ confirms that vehicle engine displacement is one of the strongest direct drivers of carbon emissions. As engine capacity increases from $1000\text{ cc}$ toward $6000+\text{ cc}$, $\text{CO}_2$ output increases almost linearly.
@@ -57,20 +57,19 @@ where $x$ represents `engine_capacity` ($\text{cc}$) and $y$ represents `co2` em
 ### 2.2 Statistical Methodology
 A Welch Two-Sample $t$-test was conducted in R Studio to compare mean fuel efficiency values:
 
-\[
+$$
 t = \frac{\bar{X}_1 - \bar{X}_2}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}
-\]
+$$
 
 ### 2.3 Empirical Results
 
-| Metric | Automatic Transmission | Manual Transmission |
-| :--- | :---: | :---: |
-| **Sample Mean ($\bar{X}$)** | **$8.57$** | **$7.16$** |
-| **Mean Difference ($\Delta$)** | \multicolumn{2}{c|}{$+1.41$ units in favor of Automatic} |
-| **$t$-Statistic** | \multicolumn{2}{c|}{$t = 59.52$} |
-| **$p$-Value** | \multicolumn{2}{c|}{$p < 2.2 \times 10^{-16}$} |
-| **95% Confidence Interval** | \multicolumn{2}{c|}{$\text{CI}_{95\%} = [1.36, 1.45]$} |
-| **Statistical Decision** | \multicolumn{2}{c|}{**Reject $H_0$** ($p < 0.05$)} |
+| Statistical Metric | Automatic Transmission | Manual Transmission | Comparison / Test Output |
+| :--- | :---: | :---: | :---: |
+| **Sample Mean ($\bar{X}$)** | **$8.57$** | **$7.16$** | **$+1.41$** units advantage (Automatic) |
+| **$t$-Statistic** | — | — | **$t = 59.52$** |
+| **$p$-Value** | — | — | **$p < 2.2 \times 10^{-16}$** |
+| **95% Confidence Interval** | — | — | **$\text{CI}_{95\%} = [1.36, 1.45]$** |
+| **Statistical Decision** | — | — | **Reject $H_0$** ($p < 0.05$, Highly Significant) |
 
 > [!NOTE]
 > **Key Finding:** Automatic transmission vehicles demonstrate a statistically significantly higher mean fuel efficiency ($8.57$) compared to manual vehicles ($7.16$). The $95\%$ confidence interval indicates that automatic transmissions provide an expected fuel saving of $1.36$ to $1.45$ units under combined testing protocols.
@@ -94,13 +93,13 @@ A Welch Two-Sample $t$-test was executed on available particulate emission recor
 
 ### 3.3 Empirical Results
 
-| Metric | Diesel Vehicles | Petrol Vehicles |
-| :--- | :---: | :---: |
-| **Sample Mean Particulate Emission** | **$3.30$** | **$21.11$** |
-| **$t$-Statistic** | \multicolumn{2}{c|}{$t = -1.956$} |
-| **$p$-Value** | \multicolumn{2}{c|}{$p = 0.079$} |
-| **95% Confidence Interval** | \multicolumn{2}{c|}{$\text{CI}_{95\%} = [-38.09, 2.48]$} |
-| **Statistical Decision** | \multicolumn{2}{c|}{**Fail to Reject $H_0$** at $\alpha = 0.05$ ($p = 0.079 > 0.05$)} |
+| Statistical Metric | Diesel Vehicles | Petrol Vehicles | Comparison / Test Output |
+| :--- | :---: | :---: | :---: |
+| **Sample Mean PM Emission** | **$3.30$** | **$21.11$** | Difference: **$-17.81$** |
+| **$t$-Statistic** | — | — | **$t = -1.956$** |
+| **$p$-Value** | — | — | **$p = 0.079$** |
+| **95% Confidence Interval** | — | — | **$\text{CI}_{95\%} = [-38.09, 2.48]$** |
+| **Statistical Decision** | — | — | **Fail to Reject $H_0$** at $\alpha = 0.05$ ($p = 0.079 > 0.05$) |
 
 > [!WARNING]
 > **Key Finding & Data Caveat:** Although sample mean values indicate lower recorded particulate matter for diesel vehicles ($3.30$) compared to petrol ($21.11$), the difference is **not statistically significant** at the standard $5\%$ level ($p = 0.079$). 
@@ -149,18 +148,12 @@ A Welch Two-Sample $t$-test was executed on available particulate emission recor
 
 ## 📑 Consolidated Results Matrix
 
-```
-+-----------------------------------+--------------------+------------------+-----------------------+-------------------------+
-| Objective                         | Test Used          | Test Statistic   | Numerical Result      | Decision / Significance |
-+-----------------------------------+--------------------+------------------+-----------------------+-------------------------+
-| 1. Engine Capacity vs. CO2        | Pearson Cor        | r                | 0.7980096             | Strong Positive Cor     |
-| 2. Transmission vs. Efficiency    | Welch t-test       | t = 59.52        | p < 2.2e-16           | Statistically Significant|
-|                                   |                    |                  | Mean: Auto=8.57,Man=7.16| CI = [1.36, 1.45]     |
-| 3. Particulate Matter (Diesel/Pet)| Welch t-test       | t = -1.956       | p = 0.079             | Not Significant (p>0.05)|
-|                                   |                    |                  | Mean: D=3.30, P=21.11 | CI = [-38.09, 2.48]     |
-| 4. Manufacturer Ranking           | Mean Aggregation   | Group Mean       | Top: Smart (117 g/km) | Descriptive Ranking     |
-+-----------------------------------+--------------------+------------------+-----------------------+-------------------------+
-```
+| Objective | Test Used | Test Statistic | Key Numerical Result | Decision / Significance |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Engine Capacity vs. $\text{CO}_2$** | Pearson Correlation | $r$ | $r = 0.7980096$ | Strong Positive Correlation |
+| **2. Transmission vs. Efficiency** | Welch $t$-test | $t = 59.52$ | $p < 2.2 \times 10^{-16}$, $\Delta = +1.41$ | Statistically Significant ($p < 0.05$) |
+| **3. Particulate Matter (Diesel/Petrol)** | Welch $t$-test | $t = -1.956$ | $p = 0.079$, $\text{CI} = [-38.09, 2.48]$ | Not Significant at $\alpha = 0.05$ |
+| **4. Manufacturer Ranking** | Mean Aggregation | Group Mean | Top: Smart ($117 \text{ g/km}$) | Descriptive Ranking (52+ makes) |
 
 ---
 

@@ -17,9 +17,9 @@ This document outlines the formal mathematical definitions, statistical test cri
 ### 1.1 Mathematical Formulation
 The Pearson product-moment correlation coefficient $r$ evaluates the linear dependence between engine capacity ($X$) and carbon dioxide emissions ($Y$):
 
-\[
+$$
 r_{XY} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2} \sqrt{\sum_{i=1}^{n} (y_i - \bar{y})^2}}
-\]
+$$
 
 ### 1.2 R Code Implementation
 ```r
@@ -53,21 +53,21 @@ ggplot(data, aes(x = engine_capacity, y = co2)) +
 ### 2.1 Mathematical Formulation (Welch's $t$-Test)
 Welch's $t$-test is used when sample sizes and variances between two groups ($G_1, G_2$) may differ:
 
-\[
+$$
 t = \frac{\bar{X}_1 - \bar{X}_2}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}
-\]
+$$
 
 Degrees of freedom ($\nu$) are calculated via the Welch–Satterthwaite equation:
 
-\[
+$$
 \nu \approx \frac{\left(\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}\right)^2}{\frac{(s_1^2/n_1)^2}{n_1 - 1} + \frac{(s_2^2/n_2)^2}{n_2 - 1}}
-\]
+$$
 
 The $95\%$ Confidence Interval for the difference in means $(\mu_1 - \mu_2)$ is:
 
-\[
+$$
 \text{CI}_{95\%} = (\bar{X}_1 - \bar{X}_2) \pm t_{\alpha/2, \nu} \cdot \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}
-\]
+$$
 
 ### 2.2 R Code Implementation (Transmission Impact on Fuel Efficiency)
 ```r
@@ -116,15 +116,15 @@ ggplot(fuel_data, aes(x = fuel_type, y = particulate_emissions, fill = fuel_type
 ### 3.1 Mathematical Formulation
 For each manufacturer $m \in M$, the mean fleet emission $\bar{E}_m$ is computed over non-null observations:
 
-\[
+$$
 \bar{E}_m = \frac{1}{N_m} \sum_{i=1}^{N_m} \text{CO}_{2, mi}
-\]
+$$
 
 Manufacturers are then sorted in ascending order of $\bar{E}_m$:
 
-\[
+$$
 \text{Rank}(m) = \text{Order}(\bar{E}_m)
-\]
+$$
 
 ### 3.2 R Code Implementation
 ```r
